@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gowtham Nalamothu | Certificates</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            font-family: "Poppins", sans-serif;
+
+            min-height: 100vh;
+
+            color: #ffffff;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(37, 99, 235, 0.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(124, 58, 237, 0.18),
+                    transparent 30%
+                ),
+                #050816;
+
+            overflow-x: hidden;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .header {
+
+            text-align: center;
+
+            padding: 70px 20px 45px;
+        }
+
+
+        .back-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-bottom: 30px;
+
+            padding: 11px 20px;
+
+            border: 1px solid rgba(255,255,255,.12);
+
+            border-radius: 12px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            background: rgba(255,255,255,.05);
+
+            transition: .3s;
+        }
+
+
+        .back-btn:hover {
+
+            color: #ffffff;
+
+            background: #2563eb;
+
+            border-color: #2563eb;
+
+            transform: translateY(-2px);
+        }
+
+
+        .header h1 {
+
+            font-size: clamp(38px, 5vw, 64px);
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+
+        .header h1 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #3b82f6,
+                    #8b5cf6
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .header p {
+
+            max-width: 700px;
+
+            margin: auto;
+
+            color: #94a3b8;
+
+            line-height: 1.8;
+
+            font-size: 15px;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding-bottom: 80px;
+        }
+
+
+        /* ================= CATEGORY GRID ================= */
+
+        .category-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(330px, 1fr));
+
+            gap: 25px;
+        }
+
+
+        /* ================= CATEGORY CARD ================= */
+
+        .category-card {
+
+            position: relative;
+
+            min-height: 285px;
+
+            padding: 32px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            border: 1px solid rgba(255,255,255,.10);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.07),
+                    rgba(255,255,255,.025)
+                );
+
+            backdrop-filter: blur(20px);
+
+            transition:
+                transform .35s ease,
+                border-color .35s ease,
+                box-shadow .35s ease;
+        }
+
+
+        .category-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            right: -70px;
+
+            top: -70px;
+
+            border-radius: 50%;
+
+            background: rgba(59,130,246,.12);
+
+            filter: blur(10px);
+        }
+
+
+        .category-card:hover {
+
+            transform: translateY(-9px);
+
+            border-color: rgba(59,130,246,.65);
+
+            box-shadow:
+                0 25px 60px rgba(37,99,235,.16);
+        }
+
+
+        /* ================= ICON ================= */
+
+        .category-icon {
+
+            width: 68px;
+
+            height: 68px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 19px;
+
+            font-size: 28px;
+
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            margin-bottom: 25px;
+        }
+
+
+        .category-card h2 {
+
+            font-size: 22px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .category-card p {
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-bottom: 14px;
+        }
+
+
+        /* ================= COUNT ================= */
+
+        .certificate-count {
+
+            display: inline-flex;
+
+            width: fit-content;
+
+            padding: 5px 11px;
+
+            margin-bottom: 18px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            color: #bfdbfe;
+
+            background: rgba(37,99,235,.13);
+
+            border: 1px solid rgba(59,130,246,.20);
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .view-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            width: fit-content;
+
+            padding: 11px 18px;
+
+            border-radius: 11px;
+
+            color: #ffffff;
+
+            background: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            border: none;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+
+        .view-btn:hover {
+
+            background: #1d4ed8;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= CATEGORY VIEW ================= */
+
+        .category-view {
+
+            display: none;
+
+            animation: fadeIn .35s ease;
+        }
+
+
+        .category-view.active {
+
+            display: block;
+        }
+
+
+        @keyframes fadeIn {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(15px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+
+        .category-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .category-header h2 {
+
+            font-size: clamp(28px, 4vw, 42px);
+
+            font-weight: 800;
+        }
+
+
+        .category-header h2 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #3b82f6,
+                    #8b5cf6
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .category-header p {
+
+            color: #94a3b8;
+
+            margin-top: 5px;
+        }
+
+
+        .back-category-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 10px 17px;
+
+            border-radius: 10px;
+
+            color: #cbd5e1;
+
+            background: rgba(255,255,255,.05);
+
+            border: 1px solid rgba(255,255,255,.10);
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+
+        .back-category-btn:hover {
+
+            color: #ffffff;
+
+            background: #2563eb;
+
+            border-color: #2563eb;
+        }
+
+
+        /* ================= CERTIFICATE GRID ================= */
+
+        .certificate-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 24px;
+        }
+
+
+        /* ================= CERTIFICATE CARD ================= */
+
+        .certificate-card {
+
+            position: relative;
+
+            padding: 28px;
+
+            min-height: 260px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            border-radius: 22px;
+
+            border: 1px solid rgba(255,255,255,.10);
+
+            background:
+                rgba(255,255,255,.045);
+
+            backdrop-filter: blur(18px);
+
+            transition: .35s;
+        }
+
+
+        .certificate-card:hover {
+
+            transform: translateY(-7px);
+
+            border-color: rgba(59,130,246,.60);
+
+            box-shadow:
+                0 20px 50px rgba(37,99,235,.15);
+        }
+
+
+        .certificate-card-icon {
+
+            width: 58px;
+
+            height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 16px;
+
+            margin-bottom: 20px;
+
+            font-size: 23px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+        }
+
+
+        .certificate-card h3 {
+
+            font-size: 19px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .certificate-card .issuer {
+
+            color: #60a5fa;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 6px;
+        }
+
+
+        .certificate-card .date {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================= EMPTY ================= */
+
+        .empty-state {
+
+            text-align: center;
+
+            padding: 70px 20px;
+
+            border: 1px dashed rgba(255,255,255,.14);
+
+            border-radius: 20px;
+
+            color: #94a3b8;
+        }
+
+
+        .empty-state i {
+
+            font-size: 45px;
+
+            margin-bottom: 18px;
+
+            color: #64748b;
+        }
+
+
+        .empty-state h3 {
+
+            color: #ffffff;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* ================= LOADING ================= */
+
+        .loading {
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+            color: #94a3b8;
+        }
+
+
+        .loading i {
+
+            font-size: 30px;
+
+            color: #3b82f6;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 30px 20px;
+
+            border-top:
+                1px solid rgba(255,255,255,.08);
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 650px) {
+
+            .header {
+
+                padding-top: 50px;
+            }
+
+            .container {
+
+                width: 92%;
+            }
+
+            .category-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .certificate-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+
+                min-height: 260px;
+            }
+
+            .category-header {
+
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <a
+            href="../index.html"
+            class="back-btn">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Back to Portfolio
+
+        </a>
+
+
+        <h1>
+            My <span>Certificates</span>
+        </h1>
+
+
+        <p>
+            A collection of my certifications, courses,
+            workshops, hackathons and achievements.
+        </p>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+
+        <!-- ================= CATEGORY PAGE ================= -->
+
+        <section id="categorySection">
+
+            <div
+                id="categoryLoading"
+                class="loading">
+
+                <i class="fas fa-spinner fa-spin"></i>
+
+                <p>Loading certificate categories...</p>
+
+            </div>
+
+
+            <div
+                id="categoryGrid"
+                class="category-grid"
+                style="display:none;">
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SELECTED CATEGORY ================= -->
+
+        <section
+            id="categoryView"
+            class="category-view">
+
+
+            <div class="category-header">
+
+                <div>
+
+                    <h2>
+                        <span id="selectedCategory">
+                            Certificates
+                        </span>
+                    </h2>
+
+                    <p id="selectedDescription">
+                        My certificates
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="back-category-btn"
+                    onclick="showCategories()">
+
+                    <i class="fas fa-arrow-left"></i>
+
+                    Back to Categories
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="certificateGrid"
+                class="certificate-grid">
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Gowtham N. All Rights Reserved.
+
+    </footer>
+
+
+
+<script>
+
+    /* =====================================================
+       API
+    ===================================================== */
+
+    const API_URL =
+        "http://localhost:5000/api/certificates";
+
+
+    /* =====================================================
+       CATEGORY CONFIGURATION
+    ===================================================== */
+
+    const categories = [
+
+        {
+            name: "LinkedIn",
+            title: "LinkedIn Certificates",
+            description:
+                "Professional certificates and courses completed through LinkedIn.",
+            icon: "fab fa-linkedin",
+            color: "#0a66c2"
+        },
+
+        {
+            name: "Coursera",
+            title: "Coursera Certificates",
+            description:
+                "Courses and professional certifications completed through Coursera.",
+            icon: "fas fa-graduation-cap",
+            color: "#0056d2"
+        },
+
+        {
+            name: "Cisco",
+            title: "Cisco Certificates",
+            description:
+                "Networking, cybersecurity and technology certifications from Cisco.",
+            icon: "fas fa-network-wired",
+            color: "#049fd9"
+        },
+
+        {
+            name: "Infosys",
+            title: "Infosys Certificates",
+            description:
+                "Learning and technology certifications completed through Infosys.",
+            icon: "fas fa-building",
+            color: "#007cc3"
+        },
+
+        {
+            name: "Hackathon",
+            title: "Hackathon Certificates",
+            description:
+                "Certificates, participation awards and achievements from hackathons.",
+            icon: "fas fa-trophy",
+            color: "#f59e0b"
+        },
+
+        {
+            name: "Other",
+            title: "Other Certificates",
+            description:
+                "Other courses, workshops and professional achievements.",
+            icon: "fas fa-certificate",
+            color: "#8b5cf6"
+        }
+
+    ];
+
+
+    /* =====================================================
+       STORE CERTIFICATES
+    ===================================================== */
+
+    let allCertificates = [];
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ===================================================== */
+
+    function escapeHTML(value) {
+
+        if (value === null || value === undefined) {
+
+            return "";
+        }
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+
+    /* =====================================================
+       LOAD CERTIFICATES
+    ===================================================== */
+
+    async function loadCertificates() {
+
+        const loading =
+            document.getElementById("categoryLoading");
+
+        const grid =
+            document.getElementById("categoryGrid");
+
+
+        try {
+
+            const response =
+                await fetch(API_URL);
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load certificates"
+                );
+            }
+
+
+            const result =
+                await response.json();
+
+
+            /*
+                Supports both:
+
+                [
+                    {...}
+                ]
+
+                and:
+
+                {
+                    success: true,
+                    certificates: [...]
+                }
+            */
+
+            if (Array.isArray(result)) {
+
+                allCertificates = result;
+
+            } else {
+
+                allCertificates =
+                    result.certificates ||
+                    result.data ||
+                    [];
+            }
+
+
+            renderCategories();
+
+
+            loading.style.display = "none";
+
+            grid.style.display = "grid";
+
+
+            /*
+                Open category from URL
+
+                Example:
+
+                certificates/index.html#LinkedIn
+            */
+
+            const hash =
+                decodeURIComponent(
+                    window.location.hash.substring(1)
+                );
+
+
+            if (hash) {
+
+                const category =
+                    categories.find(
+                        item =>
+                            item.name.toLowerCase() ===
+                            hash.toLowerCase()
+                    );
+
+
+                if (category) {
+
+                    showCategory(category.name);
+                }
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+
+            loading.innerHTML = `
+
+                <i class="fas fa-triangle-exclamation"></i>
+
+                <p>
+                    Unable to load certificates.
+                </p>
+
+                <small>
+                    Make sure the portfolio backend is running
+                    on localhost:5000.
+                </small>
+
+            `;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       GET CATEGORY COUNT
+    ===================================================== */
+
+    function getCategoryCount(categoryName) {
+
+        return allCertificates.filter(cert => {
+
+            return String(
+                cert.category || ""
+            ).trim().toLowerCase() ===
+            categoryName.trim().toLowerCase();
+
+        }).length;
+
+    }
+
+
+    /* =====================================================
+       RENDER CATEGORY CARDS
+    ===================================================== */
+
+    function renderCategories() {
+
+        const grid =
+            document.getElementById("categoryGrid");
+
+
+        grid.innerHTML = "";
+
+
+        categories.forEach(category => {
+
+            const count =
+                getCategoryCount(category.name);
+
+
+            const card =
+                document.createElement("div");
+
+
+            card.className =
+                "category-card";
+
+
+            card.innerHTML = `
+
+                <div>
+
+                    <div
+                        class="category-icon"
+                        style="background:
+                            linear-gradient(
+                                135deg,
+                                ${category.color},
+                                #7c3aed
+                            );">
+
+                        <i class="${category.icon}"></i>
+
+                    </div>
+
+
+                    <h2>
+                        ${escapeHTML(category.title)}
+                    </h2>
+
+
+                    <p>
+                        ${escapeHTML(category.description)}
+                    </p>
+
+
+                    <div class="certificate-count">
+
+                        ${count}
+                        ${count === 1
+                            ? "Certificate"
+                            : "Certificates"}
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="view-btn"
+                    onclick="showCategory('${category.name}')">
+
+                    <i class="fas fa-folder-open"></i>
+
+                    View Certificates
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+            `;
+
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+
+    /* =====================================================
+       SHOW SELECTED CATEGORY
+    ===================================================== */
+
+    function showCategory(categoryName) {
+
+        const category =
+            categories.find(
+                item =>
+                    item.name.toLowerCase() ===
+                    categoryName.toLowerCase()
+            );
+
+
+        if (!category) {
+
+            return;
+        }
+
+
+        const categorySection =
+            document.getElementById(
+                "categorySection"
+            );
+
+
+        const categoryView =
+            document.getElementById(
+                "categoryView"
+            );
+
+
+        const selectedCategory =
+            document.getElementById(
+                "selectedCategory"
+            );
+
+
+        const selectedDescription =
+            document.getElementById(
+                "selectedDescription"
+            );
+
+
+        categorySection.style.display =
+            "none";
+
+
+        categoryView.classList.add(
+            "active"
+        );
+
+
+        selectedCategory.textContent =
+            category.title;
+
+
+        selectedDescription.textContent =
+            category.description;
+
+
+        renderCertificates(
+            category.name
+        );
+
+
+        history.replaceState(
+            null,
+            "",
+            "#" +
+            encodeURIComponent(category.name)
+        );
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =====================================================
+       SHOW ALL CATEGORIES
+    ===================================================== */
+
+    function showCategories() {
+
+        const categorySection =
+            document.getElementById(
+                "categorySection"
+            );
+
+
+        const categoryView =
+            document.getElementById(
+                "categoryView"
+            );
+
+
+        categoryView.classList.remove(
+            "active"
+        );
+
+
+        categorySection.style.display =
+            "block";
+
+
+        history.replaceState(
+            null,
+            "",
+            window.location.pathname
+        );
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =====================================================
+       RENDER CERTIFICATES
+    ===================================================== */
+
+    function renderCertificates(categoryName) {
+
+        const grid =
+            document.getElementById(
+                "certificateGrid"
+            );
+
+
+        const certificates =
+            allCertificates.filter(cert => {
+
+                return String(
+                    cert.category || ""
+                ).trim().toLowerCase() ===
+                categoryName.trim().toLowerCase();
+
+            });
+
+
+        if (certificates.length === 0) {
+
+            grid.innerHTML = `
+
+                <div
+                    class="empty-state"
+                    style="grid-column:1/-1;">
+
+                    <i class="fas fa-certificate"></i>
+
+                    <h3>
+                        No Certificates Yet
+                    </h3>
+
+                    <p>
+                        Certificates uploaded under
+                        ${escapeHTML(categoryName)}
+                        will appear here.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        grid.innerHTML = "";
+
+
+        certificates.forEach(cert => {
+
+            const card =
+                document.createElement("article");
+
+
+            card.className =
+                "certificate-card";
+
+
+            /*
+                Backend stores the uploaded filename.
+            */
+
+            const filename =
+                cert.filename ||
+                cert.file ||
+                cert.fileName ||
+                "";
+
+
+            const certificateURL =
+                cert.url ||
+                cert.file_url ||
+                cert.fileUrl ||
+                (
+                    filename
+                        ? "http://localhost:5000/uploads/certificates/" +
+                          encodeURIComponent(filename)
+                        : "#"
+                );
+
+
+            card.innerHTML = `
+
+                <div>
+
+                    <div class="certificate-card-icon">
+
+                        <i class="fas fa-award"></i>
+
+                    </div>
+
+
+                    <h3>
+                        ${escapeHTML(
+                            cert.title ||
+                            cert.name ||
+                            "Certificate"
+                        )}
+                    </h3>
+
+
+                    ${
+                        cert.issuer
+                        ? `
+                            <div class="issuer">
+
+                                <i class="fas fa-building"></i>
+
+                                ${escapeHTML(cert.issuer)}
+
+                            </div>
+                        `
+                        : ""
+                    }
+
+
+                    ${
+                        cert.date
+                        ? `
+                            <div class="date">
+
+                                <i class="far fa-calendar"></i>
+
+                                ${escapeHTML(cert.date)}
+
+                            </div>
+                        `
+                        : ""
+                    }
+
+                </div>
+
+
+                <a
+                    href="${escapeHTML(certificateURL)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="view-btn">
+
+                    <i class="fas fa-eye"></i>
+
+                    View Certificate
+
+                </a>
+
+            `;
+
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+
+    /* =====================================================
+       START
+    ===================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        loadCertificates
+    );
+
+</script>
+
+
+</body>
+
+</html>

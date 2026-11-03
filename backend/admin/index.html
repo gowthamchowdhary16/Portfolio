@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gowtham Portfolio | Admin Panel</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* =========================================
+           RESET AND GLOBAL STYLES
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px;
+            font-family: "Poppins", sans-serif;
+            color: #ffffff;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(37, 99, 235, 0.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(124, 58, 237, 0.18),
+                    transparent 30%
+                ),
+                #050816;
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            transition: background-image 0.35s ease;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+
+            background:
+                linear-gradient(
+                    rgba(5, 8, 22, 0.68),
+                    rgba(5, 8, 22, 0.72)
+                );
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .header h1 span,
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* =========================================
+           CARDS
+        ========================================= */
+
+        .card {
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+        }
+
+        .card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 23px;
+        }
+
+        .card h2 i {
+            color: #60a5fa;
+        }
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        button {
+            font-family: inherit;
+        }
+
+        .upload-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(79, 70, 229, 0.30);
+        }
+
+        .upload-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .logout-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            background: #ef4444;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           ADMIN TABS
+        ========================================= */
+
+        .admin-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding: 6px;
+
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+        }
+
+        .admin-tab {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .admin-tab:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .admin-tab.active {
+            color: white;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+        }
+
+        .admin-tab i {
+            margin-right: 8px;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        /* =========================================
+           FORMS
+        ========================================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 15px;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+
+            background: #10182a;
+            color: white;
+
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #64748b;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.10);
+        }
+
+        select option {
+            background: #10182a;
+            color: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            padding: 11px;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            accent-color: #6366f1;
+        }
+
+        /* =========================================
+           MESSAGES
+        ========================================= */
+
+        .message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .message.success {
+            display: block;
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.20);
+        }
+
+        .message.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.20);
+        }
+
+        /* =========================================
+           ITEM LIST
+        ========================================= */
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+
+            padding: 18px;
+            margin-bottom: 12px;
+
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .item:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(96, 165, 250, 0.20);
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .item-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .item-info p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .category-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 20px;
+
+            background: rgba(59, 130, 246, 0.12);
+            color: #93c5fd;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .technology-text {
+            color: #60a5fa !important;
+            margin-top: 5px;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+
+            background: rgba(59, 130, 246, 0.12);
+            color: #60a5fa;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .view-btn:hover {
+            background: rgba(59, 130, 246, 0.22);
+        }
+
+        .delete-btn {
+            border: none;
+            padding: 9px 13px;
+            border-radius: 8px;
+            background: #dc2626;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* =========================================
+           LOGIN
+        ========================================= */
+
+        .login-box {
+            max-width: 450px;
+            margin: 100px auto;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+            font-size: 28px;
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.25);
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: -15px;
+            margin-bottom: 25px;
+        }
+
+        /* =========================================
+           EMPTY STATE
+        ========================================= */
+
+        .empty-state {
+            padding: 30px 10px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 12px;
+            color: #475569;
+        }
+
+        /* =========================================
+           WALLPAPER CONTROL
+        ========================================= */
+
+        .wallpaper-controls {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 9999;
+        }
+
+        .wallpaper-change-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+
+            padding: 11px 16px;
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: 0.25s ease;
+        }
+
+        .wallpaper-change-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(37, 99, 235, 0.90);
+        }
+
+        .wallpaper-change-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .admin-tabs {
+                flex-direction: column;
+            }
+
+            .admin-tab {
+                width: 100%;
+            }
+
+            .item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .item-actions {
+                width: 100%;
+            }
+
+            .item-actions a,
+            .item-actions button {
+                flex: 1;
+                text-align: center;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .wallpaper-controls {
+                right: 12px;
+                bottom: 12px;
+            }
+
+            .wallpaper-change-btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .login-box {
+                margin: 40px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         LOGIN SECTION
+    ========================================= -->
+
+    <div class="container" id="loginSection">
+
+        <div class="card login-box">
+
+            <div class="login-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <h1>
+                Gowtham
+                <span class="gradient-text">Admin</span>
+            </h1>
+
+            <p class="login-subtitle">
+                Secure Portfolio Management
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter admin username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter admin password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button class="upload-btn" type="submit" id="loginButton">
+                    <i class="fas fa-lock"></i>
+                    Login
+                </button>
+
+            </form>
+
+            <div id="loginMessage" class="message"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         ADMIN SECTION
+    ========================================= -->
+
+    <div class="container hidden" id="adminSection">
+
+        <!-- Wallpaper control -->
+
+        <div id="wallpaperControls" class="wallpaper-controls hidden">
+
+            <button
+                type="button"
+                class="wallpaper-change-btn"
+                id="wallpaperButton"
+                onclick="openWallpaperPicker()"
+            >
+                <i class="fas fa-image"></i>
+                Change Background
+            </button>
+
+            <input
+                type="file"
+                id="wallpaperFile"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+            >
+
+        </div>
+
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <h1>
+                Gowtham
+                <span>Admin Panel</span>
+            </h1>
+
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+
+        </div>
+
+
+        <!-- Navigation tabs -->
+
+        <div class="admin-tabs">
+
+            <button
+                class="admin-tab active"
+                id="certificateTab"
+                onclick="showAdminSection('certificates')"
+            >
+                <i class="fas fa-certificate"></i>
+                Add Certificates
+            </button>
+
+            <button
+                class="admin-tab"
+                id="projectTab"
+                onclick="showAdminSection('projects')"
+            >
+                <i class="fas fa-code"></i>
+                Add Projects
+            </button>
+
+        </div>
+
+
+        <!-- =========================================
+             CERTIFICATES SECTION
+        ========================================= -->
+
+        <div
+            id="certificatesSection"
+            class="admin-section active"
+        >
+
+            <!-- Add certificate form -->
+
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-upload"></i>
+                    Add Certificate
+                </h2>
+
+                <form id="certificateForm">
+
+                    <div class="form-group">
+
+                        <label for="title">
+                            Certificate Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="Example: Python Programming Certificate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            placeholder="Enter certificate description"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Category is required -->
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Certificate Category
+                        </label>
+
+                        <select id="category" required>
+
+                            <option value="">
+                                Select Certificate Category
+                            </option>
+
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="Coursera">Coursera</option>
+                            <option value="Cisco">Cisco</option>
+                            <option value="Infosys">Infosys</option>
+                            <option value="Hackathon">Hackathon</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="certificateFile">
+                            Certificate PDF
+                        </label>
+
+                        <input
+                            type="file"
+                            id="certificateFile"
+                            accept=".pdf,application/pdf"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        class="upload-btn"
+                        type="submit"
+                        id="certificateSubmitButton"
+                    >
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Upload Certificate
+                    </button>
+
+                </form>
+
+                <div id="uploadMessage" class="message"></div>
+
+            </div>
+
+
+            <!-- Uploaded certificates -->
+
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-certificate"></i>
+                    Uploaded Certificates
+                </h2>
+
+                <div id="certificateList">
+
+                    <div class="empty-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Loading certificates...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             PROJECTS SECTION
+        ========================================= -->
+
+        <div
+            id="projectsSection"
+            class="admin-section"
+        >
+
+            <!-- Add project form -->
+
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-code"></i>
+                    Add Project
+                </h2>
+
+                <form id="projectForm">
+
+                    <div class="form-group">
+
+                        <label for="projectTitle">
+                            Project Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectTitle"
+                            placeholder="Example: VoiceGuard"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="projectDescription">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="projectDescription"
+                            placeholder="Describe your project..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="projectTechnologies">
+                            Technologies
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectTechnologies"
+                            placeholder="Python, FastAPI, React, Machine Learning"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="projectCategory">
+                            Category
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectCategory"
+                            placeholder="AI / Web Development / Mobile"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="projectGithub">
+                            GitHub URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="projectGithub"
+                            placeholder="https://github.com/..."
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="projectLive">
+                            Live Demo URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="projectLive"
+                            placeholder="https://..."
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="projectImage">
+                            Project Image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="projectImage"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label
+                            style="
+                                display:flex;
+                                align-items:center;
+                                gap:10px;
+                                cursor:pointer;
+                            "
+                        >
+
+                            <input
+                                type="checkbox"
+                                id="projectFeatured"
+                            >
+
+                            Featured Project
+
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        class="upload-btn"
+                        type="submit"
+                        id="projectSubmitButton"
+                    >
+                        <i class="fas fa-plus-circle"></i>
+                        Add Project
+                    </button>
+
+                </form>
+
+                <div id="projectMessage" class="message"></div>
+
+            </div>
+
+
+            <!-- Uploaded projects -->
+
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-layer-group"></i>
+                    Uploaded Projects
+                </h2>
+
+                <div id="projectList">
+
+                    <div class="empty-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Loading projects...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+        "use strict";
+
+        /* =========================================
+           API CONFIGURATION
+        ========================================= */
+
+        const API = "http://localhost:5000/api";
+
+        const BACKEND_ORIGIN = "http://localhost:5000";
+
+
+        /* =========================================
+           SAFE RESPONSE PARSING
+        ========================================= */
+
+        async function parseResponse(response) {
+            const text = await response.text();
+
+            let data;
+
+            try {
+                data = text ? JSON.parse(text) : {};
+            } catch {
+                throw new Error(
+                    "The server returned an invalid response. " +
+                    "Check that your backend is running and the API route is correct."
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message ||
+                    data.error ||
+                    `Request failed with status ${response.status}`
+                );
+            }
+
+            return data;
+        }
+
+
+        /* =========================================
+           AUTHENTICATION HEADERS
+        ========================================= */
+
+        function getAuthHeaders() {
+            const token = localStorage.getItem("adminToken");
+
+            if (!token) {
+                throw new Error("Please log in again.");
+            }
+
+            return {
+                Authorization: `Bearer ${token}`
+            };
+        }
+
+
+        /* =========================================
+           LOGIN
+        ========================================= */
+
+        document
+            .getElementById("loginForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const username =
+                    document.getElementById("username").value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const message =
+                    document.getElementById("loginMessage");
+
+                const button =
+                    document.getElementById("loginButton");
+
+                if (!username || !password) {
+                    showMessage(
+                        message,
+                        "Please enter username and password.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                button.disabled = true;
+                button.textContent = "Logging in...";
+
+                try {
+                    const response = await fetch(
+                        `${API}/auth/login`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                username,
+                                password
+                            })
+                        }
+                    );
+
+                    const data = await parseResponse(response);
+
+                    if (!data.token) {
+                        throw new Error(
+                            "Login response did not contain an authentication token."
+                        );
+                    }
+
+                    localStorage.setItem(
+                        "adminToken",
+                        data.token
+                    );
+
+                    showAdminPanel();
+
+                } catch (error) {
+                    console.error("Login error:", error);
+
+                    showMessage(
+                        message,
+                        error.message,
+                        "error"
+                    );
+
+                } finally {
+                    button.disabled = false;
+
+                    button.innerHTML =
+                        '<i class="fas fa-lock"></i> Login';
+                }
+            });
+
+
+        /* =========================================
+           SHOW ADMIN PANEL
+        ========================================= */
+
+        function showAdminPanel() {
+            document
+                .getElementById("loginSection")
+                .classList.add("hidden");
+
+            document
+                .getElementById("adminSection")
+                .classList.remove("hidden");
+
+            document
+                .getElementById("wallpaperControls")
+                .classList.remove("hidden");
+
+            loadWallpaper();
+
+            showAdminSection("certificates");
+
+            loadCertificates();
+        }
+
+
+        /* =========================================
+           SWITCH ADMIN SECTIONS
+        ========================================= */
+
+        function showAdminSection(section) {
+            const certificatesSection =
+                document.getElementById("certificatesSection");
+
+            const projectsSection =
+                document.getElementById("projectsSection");
+
+            const certificateTab =
+                document.getElementById("certificateTab");
+
+            const projectTab =
+                document.getElementById("projectTab");
+
+            const showingCertificates =
+                section === "certificates";
+
+            certificatesSection.classList.toggle(
+                "active",
+                showingCertificates
+            );
+
+            projectsSection.classList.toggle(
+                "active",
+                !showingCertificates
+            );
+
+            certificateTab.classList.toggle(
+                "active",
+                showingCertificates
+            );
+
+            projectTab.classList.toggle(
+                "active",
+                !showingCertificates
+            );
+
+            if (showingCertificates) {
+                loadCertificates();
+            } else {
+                loadProjects();
+            }
+        }
+
+
+        /* =========================================
+           UPLOAD CERTIFICATE
+        ========================================= */
+
+        document
+            .getElementById("certificateForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const title =
+                    document.getElementById("title").value.trim();
+
+                const category =
+                    document.getElementById("category").value.trim();
+
+                const description =
+                    document.getElementById("description").value.trim();
+
+                const file =
+                    document.getElementById("certificateFile").files[0];
+
+                const message =
+                    document.getElementById("uploadMessage");
+
+                const button =
+                    document.getElementById("certificateSubmitButton");
+
+                /*
+                 * Validate required fields.
+                 */
+
+                if (!title) {
+                    showMessage(
+                        message,
+                        "Please enter the certificate title.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (!category) {
+                    showMessage(
+                        message,
+                        "Please select a certificate category.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (!file) {
+                    showMessage(
+                        message,
+                        "Please select a certificate PDF.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (
+                    file.type !== "application/pdf" &&
+                    !file.name.toLowerCase().endsWith(".pdf")
+                ) {
+                    showMessage(
+                        message,
+                        "Only PDF files are allowed.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    showMessage(
+                        message,
+                        "The PDF file must be 10 MB or smaller.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                /*
+                 * Build multipart form data.
+                 *
+                 * IMPORTANT:
+                 * category is sent using the exact field name
+                 * expected by routes/certificates.js.
+                 */
+
+                const formData = new FormData();
+
+                formData.append("title", title);
+                formData.append("description", description);
+                formData.append("issuer", "");
+                formData.append("category", category);
+                formData.append("date", "");
+                formData.append("certificate", file);
+
+                button.disabled = true;
+
+                button.innerHTML =
+                    '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+                try {
+                    const response = await fetch(
+                        `${API}/certificates`,
+                        {
+                            method: "POST",
+
+                            headers: getAuthHeaders(),
+
+                            body: formData
+                        }
+                    );
+
+                    await parseResponse(response);
+
+                    showMessage(
+                        message,
+                        "Certificate uploaded successfully!",
+                        "success"
+                    );
+
+                    /*
+                     * Reset form only after successful upload.
+                     */
+
+                    document
+                        .getElementById("certificateForm")
+                        .reset();
+
+                    await loadCertificates();
+
+                } catch (error) {
+                    console.error(
+                        "Certificate upload error:",
+                        error
+                    );
+
+                    showMessage(
+                        message,
+                        error.message,
+                        "error"
+                    );
+
+                } finally {
+                    button.disabled = false;
+
+                    button.innerHTML =
+                        '<i class="fas fa-cloud-upload-alt"></i> Upload Certificate';
+                }
+            });
+
+
+        /* =========================================
+           LOAD CERTIFICATES
+        ========================================= */
+
+        async function loadCertificates() {
+            const list =
+                document.getElementById("certificateList");
+
+            list.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Loading certificates...
+                </div>
+            `;
+
+            try {
+                const response = await fetch(
+                    `${API}/certificates`
+                );
+
+                const data = await parseResponse(response);
+
+                const certificates =
+                    Array.isArray(data)
+                        ? data
+                        : data.certificates || [];
+
+                if (!Array.isArray(certificates)) {
+                    throw new Error(
+                        "The certificate API returned an unexpected response."
+                    );
+                }
+
+                if (certificates.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-certificate"></i>
+                            No certificates uploaded yet.
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                list.innerHTML = certificates
+                    .map((certificate) => {
+
+                        const title =
+                            escapeHtml(certificate.title || "");
+
+                        const originalName =
+                            escapeHtml(
+                                certificate.original_name ||
+                                certificate.filename ||
+                                "Certificate PDF"
+                            );
+
+                        const category =
+                            escapeHtml(
+                                certificate.category || "Uncategorized"
+                            );
+
+                        const createdAt =
+                            escapeHtml(certificate.created_at || "");
+
+                        const certificateUrl =
+                            getFileUrl(
+                                certificate.url ||
+                                (
+                                    certificate.filename
+                                        ? `/uploads/certificates/${encodeURIComponent(
+                                            certificate.filename
+                                        )}`
+                                        : ""
+                                )
+                            );
+
+                        return `
+                            <div class="item">
+
+                                <div class="item-info">
+
+                                    <h3>${title}</h3>
+
+                                    <p>${originalName}</p>
+
+                                    <span class="category-badge">
+                                        <i class="fas fa-tag"></i>
+                                        ${category}
+                                    </span>
+
+                                    ${
+                                        createdAt
+                                            ? `<p>Added: ${createdAt}</p>`
+                                            : ""
+                                    }
+
+                                </div>
+
+                                <div class="item-actions">
+
+                                    ${
+                                        certificateUrl
+                                            ? `
+                                                <a
+                                                    class="view-btn"
+                                                    href="${escapeAttribute(certificateUrl)}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <i class="fas fa-eye"></i>
+                                                    View
+                                                </a>
+                                            `
+                                            : ""
+                                    }
+
+                                    <button
+                                        type="button"
+                                        class="delete-btn"
+                                        data-delete-certificate="${Number(certificate.id)}"
+                                    >
+                                        <i class="fas fa-trash"></i>
+                                        Delete
+                                    </button>
+
+                                </div>
+
+                            </div>
+                        `;
+                    })
+                    .join("");
+
+            } catch (error) {
+                console.error(
+                    "Load certificates error:",
+                    error
+                );
+
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        ${escapeHtml(error.message)}
+                    </div>
+                `;
+            }
+        }
+
+
+        /* =========================================
+           DELETE CERTIFICATE
+        ========================================= */
+
+        document
+            .getElementById("certificateList")
+            .addEventListener("click", async function (event) {
+
+                const button = event.target.closest(
+                    "[data-delete-certificate]"
+                );
+
+                if (!button) {
+                    return;
+                }
+
+                const id =
+                    Number(button.dataset.deleteCertificate);
+
+                if (!Number.isInteger(id) || id <= 0) {
+                    alert("Invalid certificate ID.");
+
+                    return;
+                }
+
+                if (
+                    !confirm(
+                        "Are you sure you want to delete this certificate?"
+                    )
+                ) {
+                    return;
+                }
+
+                button.disabled = true;
+
+                try {
+                    const response = await fetch(
+                        `${API}/certificates/${id}`,
+                        {
+                            method: "DELETE",
+
+                            headers: getAuthHeaders()
+                        }
+                    );
+
+                    await parseResponse(response);
+
+                    await loadCertificates();
+
+                } catch (error) {
+                    console.error(
+                        "Delete certificate error:",
+                        error
+                    );
+
+                    alert(error.message);
+
+                    button.disabled = false;
+                }
+            });
+
+
+        /* =========================================
+           UPLOAD PROJECT
+        ========================================= */
+
+        document
+            .getElementById("projectForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const title =
+                    document.getElementById("projectTitle").value.trim();
+
+                const description =
+                    document.getElementById("projectDescription").value.trim();
+
+                const technologies =
+                    document.getElementById("projectTechnologies").value.trim();
+
+                const category =
+                    document.getElementById("projectCategory").value.trim();
+
+                const github =
+                    document.getElementById("projectGithub").value.trim();
+
+                const live =
+                    document.getElementById("projectLive").value.trim();
+
+                const image =
+                    document.getElementById("projectImage").files[0];
+
+                const featured =
+                    document.getElementById("projectFeatured").checked;
+
+                const message =
+                    document.getElementById("projectMessage");
+
+                const button =
+                    document.getElementById("projectSubmitButton");
+
+                if (!title) {
+                    showMessage(
+                        message,
+                        "Please enter the project name.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (image) {
+                    const allowedTypes = [
+                        "image/jpeg",
+                        "image/png",
+                        "image/webp"
+                    ];
+
+                    if (!allowedTypes.includes(image.type)) {
+                        showMessage(
+                            message,
+                            "Only JPG, PNG and WEBP images are allowed.",
+                            "error"
+                        );
+
+                        return;
+                    }
+
+                    if (image.size > 10 * 1024 * 1024) {
+                        showMessage(
+                            message,
+                            "The project image must be 10 MB or smaller.",
+                            "error"
+                        );
+
+                        return;
+                    }
+                }
+
+                const formData = new FormData();
+
+                formData.append("title", title);
+                formData.append("description", description);
+                formData.append("technologies", technologies);
+                formData.append("category", category);
+                formData.append("github_url", github);
+                formData.append("live_url", live);
+                formData.append("featured", featured ? "1" : "0");
+
+                if (image) {
+                    formData.append("image", image);
+                }
+
+                button.disabled = true;
+
+                button.innerHTML =
+                    '<i class="fas fa-spinner fa-spin"></i> Saving Project...';
+
+                try {
+                    const response = await fetch(
+                        `${API}/projects`,
+                        {
+                            method: "POST",
+
+                            headers: getAuthHeaders(),
+
+                            body: formData
+                        }
+                    );
+
+                    await parseResponse(response);
+
+                    showMessage(
+                        message,
+                        "Project added successfully!",
+                        "success"
+                    );
+
+                    document
+                        .getElementById("projectForm")
+                        .reset();
+
+                    await loadProjects();
+
+                } catch (error) {
+                    console.error(
+                        "Project upload error:",
+                        error
+                    );
+
+                    showMessage(
+                        message,
+                        error.message,
+                        "error"
+                    );
+
+                } finally {
+                    button.disabled = false;
+
+                    button.innerHTML =
+                        '<i class="fas fa-plus-circle"></i> Add Project';
+                }
+            });
+
+
+        /* =========================================
+           LOAD PROJECTS
+        ========================================= */
+
+        async function loadProjects() {
+            const list =
+                document.getElementById("projectList");
+
+            list.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Loading projects...
+                </div>
+            `;
+
+            try {
+                const response = await fetch(
+                    `${API}/projects`
+                );
+
+                const data = await parseResponse(response);
+
+                const projects =
+                    Array.isArray(data)
+                        ? data
+                        : data.projects || [];
+
+                if (!Array.isArray(projects)) {
+                    throw new Error(
+                        "The project API returned an unexpected response."
+                    );
+                }
+
+                if (projects.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-code"></i>
+                            No projects added yet.
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                list.innerHTML = projects
+                    .map((project) => {
+
+                        const title =
+                            escapeHtml(project.title || "");
+
+                        const description =
+                            escapeHtml(project.description || "");
+
+                        const technologies =
+                            escapeHtml(project.technologies || "");
+
+                        const category =
+                            escapeHtml(project.category || "");
+
+                        const imageUrl =
+                            getFileUrl(
+                                project.image_url ||
+                                (
+                                    project.filename
+                                        ? `/uploads/projects/${encodeURIComponent(
+                                            project.filename
+                                        )}`
+                                        : ""
+                                )
+                            );
+
+                        const githubUrl =
+                            safeExternalUrl(project.github_url);
+
+                        const liveUrl =
+                            safeExternalUrl(project.live_url);
+
+                        return `
+                            <div class="item">
+
+                                <div class="item-info">
+
+                                    <h3>${title}</h3>
+
+                                    <p>${description}</p>
+
+                                    ${
+                                        technologies
+                                            ? `
+                                                <p class="technology-text">
+                                                    ${technologies}
+                                                </p>
+                                            `
+                                            : ""
+                                    }
+
+                                    ${
+                                        category
+                                            ? `
+                                                <span class="category-badge">
+                                                    <i class="fas fa-tag"></i>
+                                                    ${category}
+                                                </span>
+                                            `
+                                            : ""
+                                    }
+
+                                    ${
+                                        Number(project.featured) === 1
+                                            ? `
+                                                <p class="technology-text">
+                                                    <i class="fas fa-star"></i>
+                                                    Featured Project
+                                                </p>
+                                            `
+                                            : ""
+                                    }
+
+                                </div>
+
+                                <div class="item-actions">
+
+                                    ${
+                                        imageUrl
+                                            ? `
+                                                <a
+                                                    class="view-btn"
+                                                    href="${escapeAttribute(imageUrl)}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <i class="fas fa-image"></i>
+                                                    Image
+                                                </a>
+                                            `
+                                            : ""
+                                    }
+
+                                    ${
+                                        githubUrl
+                                            ? `
+                                                <a
+                                                    class="view-btn"
+                                                    href="${escapeAttribute(githubUrl)}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <i class="fab fa-github"></i>
+                                                    GitHub
+                                                </a>
+                                            `
+                                            : ""
+                                    }
+
+                                    ${
+                                        liveUrl
+                                            ? `
+                                                <a
+                                                    class="view-btn"
+                                                    href="${escapeAttribute(liveUrl)}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <i class="fas fa-external-link-alt"></i>
+                                                    Live
+                                                </a>
+                                            `
+                                            : ""
+                                    }
+
+                                    <button
+                                        type="button"
+                                        class="delete-btn"
+                                        data-delete-project="${Number(project.id)}"
+                                    >
+                                        <i class="fas fa-trash"></i>
+                                        Delete
+                                    </button>
+
+                                </div>
+
+                            </div>
+                        `;
+                    })
+                    .join("");
+
+            } catch (error) {
+                console.error(
+                    "Load projects error:",
+                    error
+                );
+
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        ${escapeHtml(error.message)}
+                    </div>
+                `;
+            }
+        }
+
+
+        /* =========================================
+           DELETE PROJECT
+        ========================================= */
+
+        document
+            .getElementById("projectList")
+            .addEventListener("click", async function (event) {
+
+                const button = event.target.closest(
+                    "[data-delete-project]"
+                );
+
+                if (!button) {
+                    return;
+                }
+
+                const id =
+                    Number(button.dataset.deleteProject);
+
+                if (!Number.isInteger(id) || id <= 0) {
+                    alert("Invalid project ID.");
+
+                    return;
+                }
+
+                if (
+                    !confirm(
+                        "Are you sure you want to delete this project?"
+                    )
+                ) {
+                    return;
+                }
+
+                button.disabled = true;
+
+                try {
+                    const response = await fetch(
+                        `${API}/projects/${id}`,
+                        {
+                            method: "DELETE",
+
+                            headers: getAuthHeaders()
+                        }
+                    );
+
+                    await parseResponse(response);
+
+                    await loadProjects();
+
+                } catch (error) {
+                    console.error(
+                        "Delete project error:",
+                        error
+                    );
+
+                    alert(error.message);
+
+                    button.disabled = false;
+                }
+            });
+
+
+        /* =========================================
+           LOGOUT
+        ========================================= */
+
+        function logout() {
+            localStorage.removeItem("adminToken");
+
+            document
+                .getElementById("adminSection")
+                .classList.add("hidden");
+
+            document
+                .getElementById("loginSection")
+                .classList.remove("hidden");
+
+            document
+                .getElementById("wallpaperControls")
+                .classList.add("hidden");
+
+            document.getElementById("loginForm").reset();
+
+            showMessage(
+                document.getElementById("loginMessage"),
+                "",
+                ""
+            );
+        }
+
+
+        /* =========================================
+           WALLPAPER PICKER
+        ========================================= */
+
+        function openWallpaperPicker() {
+            document
+                .getElementById("wallpaperFile")
+                .click();
+        }
+
+
+        document
+            .getElementById("wallpaperFile")
+            .addEventListener("change", uploadWallpaper);
+
+
+        /* =========================================
+           UPLOAD WALLPAPER
+        ========================================= */
+
+        async function uploadWallpaper() {
+            const input =
+                document.getElementById("wallpaperFile");
+
+            const button =
+                document.getElementById("wallpaperButton");
+
+            const file =
+                input.files && input.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert(
+                    "Only JPG, PNG and WEBP images are allowed."
+                );
+
+                input.value = "";
+
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                alert(
+                    "The wallpaper must be 10 MB or smaller."
+                );
+
+                input.value = "";
+
+                return;
+            }
+
+            button.disabled = true;
+
+            button.innerHTML =
+                '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+            try {
+                const formData = new FormData();
+
+                formData.append("wallpaper", file);
+
+                const response = await fetch(
+                    `${API}/settings/wallpaper`,
+                    {
+                        method: "POST",
+
+                        headers: getAuthHeaders(),
+
+                        body: formData
+                    }
+                );
+
+                const data = await parseResponse(response);
+
+                if (!data.url) {
+                    throw new Error(
+                        "Wallpaper uploaded, but the server did not return its URL."
+                    );
+                }
+
+                applyWallpaper(data.url);
+
+                alert(
+                    "Admin background updated successfully."
+                );
+
+            } catch (error) {
+                console.error(
+                    "Wallpaper upload error:",
+                    error
+                );
+
+                alert(error.message);
+
+            } finally {
+                input.value = "";
+
+                button.disabled = false;
+
+                button.innerHTML =
+                    '<i class="fas fa-image"></i> Change Background';
+            }
+        }
+
+
+        /* =========================================
+           LOAD SAVED WALLPAPER
+        ========================================= */
+
+        async function loadWallpaper() {
+            try {
+                const response = await fetch(
+                    `${API}/settings/wallpaper`
+                );
+
+                const data = await parseResponse(response);
+
+                if (data.url) {
+                    applyWallpaper(data.url);
+                }
+
+            } catch (error) {
+                console.error(
+                    "Wallpaper load error:",
+                    error
+                );
+            }
+        }
+
+
+        /* =========================================
+           APPLY WALLPAPER
+        ========================================= */
+
+        function applyWallpaper(url) {
+            const fullUrl = getFileUrl(url);
+
+            if (!fullUrl) {
+                return;
+            }
+
+            document.body.style.backgroundImage = `
+                linear-gradient(
+                    rgba(5, 8, 22, 0.68),
+                    rgba(5, 8, 22, 0.72)
+                ),
+                url("${fullUrl}")
+            `;
+        }
+
+
+        /* =========================================
+           MESSAGE HELPER
+        ========================================= */
+
+        function showMessage(element, message, type) {
+            element.textContent = message;
+
+            element.className = "message";
+
+            if (type) {
+                element.classList.add(type);
+            }
+        }
+
+
+        /* =========================================
+           SAFE HTML
+        ========================================= */
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+
+        function escapeAttribute(value) {
+            return escapeHtml(value);
+        }
+
+
+        /* =========================================
+           FILE URL
+        ========================================= */
+
+        function getFileUrl(url) {
+            if (!url) {
+                return "";
+            }
+
+            const value = String(url).trim();
+
+            if (
+                value.startsWith("https://") ||
+                value.startsWith("http://")
+            ) {
+                return value;
+            }
+
+            if (value.startsWith("/")) {
+                return `${BACKEND_ORIGIN}${value}`;
+            }
+
+            return `${BACKEND_ORIGIN}/${value}`;
+        }
+
+
+        /* =========================================
+           SAFE EXTERNAL LINKS
+        ========================================= */
+
+        function safeExternalUrl(value) {
+            if (!value) {
+                return "";
+            }
+
+            try {
+                const url = new URL(value);
+
+                if (
+                    url.protocol === "https:" ||
+                    url.protocol === "http:"
+                ) {
+                    return url.href;
+                }
+
+                return "";
+
+            } catch {
+                return "";
+            }
+        }
+
+
+        /* =========================================
+           AUTO-LOGIN CHECK
+        ========================================= */
+
+        window.addEventListener(
+            "DOMContentLoaded",
+            function () {
+                const token =
+                    localStorage.getItem("adminToken");
+
+                if (token) {
+                    showAdminPanel();
+                }
+            }
+        );
+    </script>
+
+</body>
+</html>
